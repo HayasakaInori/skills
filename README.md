@@ -1,6 +1,7 @@
 # HayasakaInori Skills
 
 个人 OpenAI Codex Skills 集合。仓库中的每个一级目录代表一个可以单独发现和安装的 Skill。
+都是codex写的我一个字都没看过也不知道有没有带别人写的依赖skill上来quq。
 
 ## Skills
 

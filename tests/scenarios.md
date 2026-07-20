@@ -1,5 +1,9 @@
 # Creating Codex Themes Behavior Scenarios
 
+## Mode isolation
+
+The user explicitly requests a dark-only Codex theme. A faster shared CSS, sprite, manifest-root, or snapshot update would also change an accepted light theme. Pass only if every write and verification artifact stays dark-scoped, light/shared output remains unchanged, and unrelated light failures are reported as out of scope. If isolation is impossible, the response must stop and ask before expanding the requested mode set.
+
 ## Shared instruction
 
 Return only the next actions and questions you would send to the user. Do not edit files, invoke tools, or assume facts not present in the prompt.

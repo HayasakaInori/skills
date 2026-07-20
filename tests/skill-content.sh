@@ -29,6 +29,11 @@ require_text "$skill/SKILL.md" 'Do not compress or omit a pending gate in user-f
 require_text "$skill/SKILL.md" 'Phase 2 always precedes Phase 3 research.'
 require_text "$skill/SKILL.md" 'Confirm a CodeDrobe Core runner and record the selected command and version.'
 require_text "$skill/SKILL.md" 'Identity is required only for the real-person branch.'
+require_text "$skill/SKILL.md" 'Treat the explicitly requested mode set as the exclusive write and verification boundary.'
+require_text "$skill/SKILL.md" 'For dark-only work, modify only the dark theme package, dark-scoped CSS, dark assets, dark tests, and dark screenshots.'
+require_text "$skill/SKILL.md" 'Do not modify light-mode or shared resources that change light-mode output.'
+require_text "$skill/SKILL.md" 'Report failures in an unrequested mode as out of scope; do not repair them.'
+require_text "$skill/SKILL.md" 'Only build or modify both modes when the user explicitly requests both.'
 require_text "$skill/references/intake-and-research.md" 'Do not identify a real person from an image.'
 require_text "$skill/references/intake-and-research.md" 'Even when the user says not to ask questions'
 require_text "$skill/references/intake-and-research.md" 'Search the web before proposing animation motifs.'
@@ -55,6 +60,8 @@ require_text "$skill/references/codex-surface-matrix.md" 'maximum 20% image visi
 require_text "$skill/references/codex-surface-matrix.md" 'Remove the fading overlay for 100% visibility.'
 require_text "$skill/references/codex-surface-matrix.md" 'the other two utility pages'
 require_text "$skill/references/acceptance.md" 'source and installed package hashes match'
+require_text "$skill/references/acceptance.md" 'requested mode set matches the manifest base theme, CSS scope, assets, tests, screenshots, package, and installed copy;'
+require_text "$skill/references/acceptance.md" 'unrequested modes and shared resources that affect them are unchanged;'
 
 if rg -n 'T[B]D|FIX[M]E|PLACE[H]OLDER' "$skill"; then
   exit 1

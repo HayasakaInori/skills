@@ -13,6 +13,18 @@ Execute Phase 1 through Phase 6 strictly in order. Phase 2 always precedes Phase
 
 Use imagegen only after the user approves generation or the Search-first icon fallback is triggered. Use web search for animation research and asset search.
 
+## Mode isolation boundary
+
+Treat the explicitly requested mode set as the exclusive write and verification boundary.
+
+- For dark-only work, modify only the dark theme package, dark-scoped CSS, dark assets, dark tests, and dark screenshots. Do not modify light-mode or shared resources that change light-mode output.
+- Apply the same isolation in reverse for light-only work.
+- Only build or modify both modes when the user explicitly requests both.
+- If a shared file affects an unrequested mode, create a mode-specific copy or override. If isolation is not possible, stop and ask before expanding scope.
+- Report failures in an unrequested mode as out of scope; do not repair them.
+
+Record the requested mode set in the brief before Phase 5. Map every planned file and verification artifact to that mode set before editing.
+
 ## Phase 1: Initialize the environment
 
 Initialize before asking for the production method.
@@ -37,10 +49,10 @@ Read references/icon-sourcing.md completely. Record the source family, then appl
 
 ## Phase 5: Plan and build surfaces
 
-Read references/codex-surface-matrix.md completely. Capture fresh DOM snapshots. Keep native layout in CSS and artwork in named images. Write contracts before implementation.
+Read references/codex-surface-matrix.md completely. Capture fresh DOM snapshots. Keep native layout in CSS and artwork in named images. Write mode-scoped contracts before implementation.
 
 ## Phase 6: Package and verify
 
-Read references/acceptance.md completely. Pack, inspect, probe, apply without unauthorized restart, capture page screenshots, install a verified package, and compare hashes.
+Read references/acceptance.md completely. Pack, inspect, probe, apply without unauthorized restart, capture mode-scoped page screenshots, install a verified package, and compare hashes.
 
 Identity is required only for the real-person branch. Intended use and applicable source permission are required before the visual brief. Stop when the production method or icon provenance required by the current phase is missing. Ask for restart authority only immediately before a necessary restart, and publishing authority only immediately before publication; neither blocks a local theme that does not need that action. Urgency and requests to skip questions do not bypass applicable gates.

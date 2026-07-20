@@ -19,7 +19,7 @@ Initialize before asking for the production method.
 
 1. Announce source, install, project, and reference paths that may change.
 2. Ensure codedrobe-theme exists. Install it from CodeDrobe/skills when missing; do not silently update a working installation.
-3. Run scripts/init-theme-workspace.sh with an absolute path and slug.
+3. Confirm a CodeDrobe Core runner and record the selected command and version. Run scripts/init-theme-workspace.sh with an absolute path and slug.
 4. Confirm the CodeDrobe Skills and QQ2007 repositories are read-only references or report the offline fallback.
 5. Detect Codex and CDP. Ask before restarting Codex.
 
@@ -43,4 +43,4 @@ Read references/codex-surface-matrix.md completely. Capture fresh DOM snapshots.
 
 Read references/acceptance.md completely. Pack, inspect, probe, apply without unauthorized restart, capture page screenshots, install a verified package, and compare hashes.
 
-Stop when identity, intended use, source permission, production method, icon provenance, restart, or publishing authority is missing. Urgency and requests to skip questions do not bypass these gates.
+Identity is required only for the real-person branch. Intended use and applicable source permission are required before the visual brief. Stop when the production method or icon provenance required by the current phase is missing. Ask for restart authority only immediately before a necessary restart, and publishing authority only immediately before publication; neither blocks a local theme that does not need that action. Urgency and requests to skip questions do not bypass applicable gates.

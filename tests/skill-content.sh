@@ -102,7 +102,7 @@ require_text "$repo_root/README.md" '~/.codex/skills/creating-codex-themes/SKILL
 require_text "$repo_root/README.md" '$creating-codex-themes'
 require_text "$repo_root/README.md" '$codedrobe-theme'
 require_text "$repo_root/README.md" '$imagegen'
-require_text "$repo_root/README.md" 'npx skills add HayasakaInori/creating-codex-themes --skill creating-codex-themes --global --agent codex --yes'
+require_text "$repo_root/README.md" 'npx skills add HayasakaInori/skills --skill creating-codex-themes --global --agent codex --yes'
 require_text "$skill/agents/openai.yaml" '真人、动漫图片或专业术语'
 
 mode_question_line=$(grep -nF '这次希望做成深夜模式还是浅色模式？' "$skill/SKILL.md" | head -n 1 | cut -d: -f1)

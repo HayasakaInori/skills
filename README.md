@@ -46,7 +46,7 @@ CodeDrobe Skills 与 QQ2007 主题仓库只作为结构和制作方法参考，�
 ## 安装
 
 ```bash
-npx skills add HayasakaInori/creating-codex-themes --skill creating-codex-themes --global --agent codex --yes
+npx skills add HayasakaInori/skills --skill creating-codex-themes --global --agent codex --yes
 ```
 
 初始化脚本会在缺少 `$codedrobe-theme` 时从 `CodeDrobe/skills` 安装它。也可以提前安装：

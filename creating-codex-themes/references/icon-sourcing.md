@@ -1,6 +1,12 @@
 # Icon sourcing
 
-Ask for the source family first. Offer franchise motifs, historical theme references, operating-system or application icon language, and original symbols from the approved brief.
+Ask for the source family first. The complete source-family menu contains exactly three families. Present only these three labels, without parenthetical examples, alternative mappings, or extra fallback wording:
+
+1. Franchise motifs
+2. Current Codex native icon language
+3. Original symbols from the approved brief
+
+There is no fourth family and no fallback family.
 
 After the source family is recorded, ask the user to choose Search or Img2Img.
 

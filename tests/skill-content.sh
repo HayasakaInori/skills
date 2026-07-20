@@ -35,6 +35,14 @@ require_text "$skill/references/intake-and-research.md" 'Search the web before p
 require_text "$skill/references/icon-sourcing.md" 'Ask for the source family first.'
 require_text "$skill/references/icon-sourcing.md" 'Search or Img2Img'
 require_text "$skill/references/icon-sourcing.md" 'A request to mix downloaded and generated icons does not satisfy either gate.'
+if rg -n 'historical theme references|QQ2007|Windows XP' "$skill/references/icon-sourcing.md"; then
+  printf '%s\n' 'forbidden historical icon-source option found' >&2
+  exit 1
+fi
+require_text "$skill/references/icon-sourcing.md" 'The complete source-family menu contains exactly three families'
+require_text "$skill/references/icon-sourcing.md" 'There is no fourth family and no fallback family.'
+require_text "$skill/references/icon-sourcing.md" 'Current Codex native icon language'
+require_text "$skill/references/icon-sourcing.md" 'Present only these three labels'
 require_text "$skill/references/codex-surface-matrix.md" 'maximum 20% image visibility'
 require_text "$skill/references/codex-surface-matrix.md" 'Remove the fading overlay for 100% visibility.'
 require_text "$skill/references/codex-surface-matrix.md" 'the other two utility pages'

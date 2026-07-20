@@ -2,6 +2,14 @@
 
 一个只面向 OpenAI Codex 桌面应用的主题制作 Skill。它把输入研究、页面规划、CSS 与图片素材、CodeDrobe 打包、应用和真实模式验收串成一条可重复流程。
 
+## Skill 路径
+
+- GitHub 仓库中的 Skill 入口：`creating-codex-themes/SKILL.md`；
+- 全局安装后的入口：`~/.codex/skills/creating-codex-themes/SKILL.md`；
+- 调用名：`$creating-codex-themes`。
+
+`creating-codex-themes/` 整个目录是可安装 Skill 本体，其中包含 `agents/`、`references/` 和 `scripts/`。仓库根目录的 `README.md`、`tests/`、`evidence/` 与 `docs/` 是公开说明、验证和设计记录，不属于运行时 Skill 包。
+
 ## 支持的输入
 
 图片与专业术语是同级入口，不存在“没有图片才退化到术语”的关系。

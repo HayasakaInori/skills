@@ -33,8 +33,16 @@ require_text "$skill/references/intake-and-research.md" 'Do not identify a real 
 require_text "$skill/references/intake-and-research.md" 'Even when the user says not to ask questions'
 require_text "$skill/references/intake-and-research.md" 'Search the web before proposing animation motifs.'
 require_text "$skill/references/icon-sourcing.md" 'Ask for the source family first.'
-require_text "$skill/references/icon-sourcing.md" 'Search or Img2Img'
-require_text "$skill/references/icon-sourcing.md" 'A request to mix downloaded and generated icons does not satisfy either gate.'
+require_text "$skill/references/icon-sourcing.md" 'Search first for the full approved icon checklist.'
+require_text "$skill/references/icon-sourcing.md" 'notify the user once with the exact counts and names'
+require_text "$skill/references/icon-sourcing.md" 'automatically create only those gaps with Img2Img'
+require_text "$skill/references/icon-sourcing.md" 'Preserve accepted searched assets'
+require_text "$skill/references/icon-sourcing.md" 'Do not ask the user to choose Search or Img2Img.'
+require_text "$skill/SKILL.md" 'Do not ask Search-or-Img2Img as a choice.'
+if rg -n 'then ask the user to choose Search or Img2Img|require one primary route: Search or Img2Img|Do not mix routes unless' "$skill"; then
+  printf '%s\n' 'obsolete Search-versus-Img2Img choice found' >&2
+  exit 1
+fi
 if rg -n 'historical theme references|QQ2007|Windows XP' "$skill/references/icon-sourcing.md"; then
   printf '%s\n' 'forbidden historical icon-source option found' >&2
   exit 1

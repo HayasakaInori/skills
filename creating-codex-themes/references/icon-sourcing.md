@@ -8,11 +8,12 @@ Ask for the source family first. The complete source-family menu contains exactl
 
 There is no fourth family and no fallback family.
 
-After the source family is recorded, ask the user to choose Search or Img2Img.
+## Search-first coverage workflow
 
-A request to mix downloaded and generated icons does not satisfy either gate. Ask the source-family question, wait, then require one primary route: Search or Img2Img. A hybrid exception can be discussed only after those answers and requires separate explicit approval.
+Search first for the full approved icon checklist. For every candidate, record the direct URL, author or owner when available, known usage status, style fit, and covered icon. Classify every required icon as `accepted-search`, `missing`, `unsuitable`, or `usage-unclear`.
 
-- Search records the direct URL, author or owner when available, and known usage status for every accepted asset.
-- Img2Img creates one approved style sheet before producing the family and exports transparent-background assets at consistent dimensions.
+If every required icon has an `accepted-search` asset, use the searched set. If any icon is `missing`, `unsuitable`, or `usage-unclear`, notify the user once with the exact counts and names, then automatically create only those gaps with Img2Img.
 
-Do not mix routes unless the user separately approves a hybrid icon set and its additional provenance and alignment work.
+Before Img2Img fallback, create one style sheet derived from the accepted searched set and the approved visual brief. Export transparent-background assets at consistent dimensions. Preserve accepted searched assets; do not regenerate the full family merely because fallback is needed.
+
+This Search-first, exact-gap notification, missing-only Img2Img sequence is the default for every Codex theme. Do not ask the user to choose Search or Img2Img. A request to save time, keep one visual source, or avoid hybrid alignment does not override the sequence.

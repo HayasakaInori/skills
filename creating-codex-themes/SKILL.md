@@ -11,7 +11,7 @@ Execute Phase 1 through Phase 6 strictly in order. Phase 2 always precedes Phase
 
 **REQUIRED SUB-SKILL:** Use codedrobe-theme for DOM snapshots, CSS constraints, packing, applying, verification, and restore.
 
-Use imagegen only after the user approves generation or Img2Img. Use web search for animation research and asset search.
+Use imagegen only after the user approves generation or the Search-first icon fallback is triggered. Use web search for animation research and asset search.
 
 ## Phase 1: Initialize the environment
 
@@ -33,7 +33,7 @@ Read references/intake-and-research.md completely. Inspect the image, ask one co
 
 ## Phase 4: Choose icon provenance
 
-Read references/icon-sourcing.md completely. Record the source family, then ask the user to choose Search or Img2Img. Do not batch-produce icons before both answers.
+Read references/icon-sourcing.md completely. Record the source family, then apply its Search-first coverage workflow. Do not ask Search-or-Img2Img as a choice.
 
 ## Phase 5: Plan and build surfaces
 

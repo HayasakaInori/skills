@@ -13,21 +13,19 @@ Execute Phase 1 through Phase 6 strictly in order. Phase 2 always precedes Phase
 
 Use imagegen only after the user approves generation or the Search-first icon fallback is triggered. Use web search for animation research and asset search.
 
-## Mode isolation boundary
+## Theme mode boundary
 
-Treat the explicitly requested mode set as the exclusive write and verification boundary.
+Treat the requested theme mode as both a build boundary and a live visual-verification boundary.
 
-- For dark-only work, modify only the dark theme package, dark-scoped CSS, dark assets, dark tests, and dark screenshots. Do not modify light-mode or shared resources that change light-mode output.
-- Apply the same isolation in reverse for light-only work.
+- Build and verify only the selected mode. Map 深夜模式 to `dark` and 浅色模式 to `light`.
 - Only build or modify both modes when the user explicitly requests both.
-- If a shared file affects an unrequested mode, create a mode-specific copy or override. If isolation is not possible, stop and ask before expanding scope.
-- Report failures in an unrequested mode as out of scope; do not repair them.
+- Capture acceptance screenshots only while the live Codex renderer is actually using the selected mode. Never reuse or relabel a screenshot from the opposite mode.
 
-Record the requested mode set in the brief before Phase 5. Map every planned file and verification artifact to that mode set before editing.
+Record the selected mode in the brief before Phase 5. Map the manifest base theme, CSS, assets, tests, and screenshots to that mode.
 
 ## Phase 1: Initialize the environment
 
-Initialize before asking for the production method.
+Initialize before asking for the theme mode or production method.
 
 1. Announce source, install, project, and reference paths that may change.
 2. Ensure codedrobe-theme exists. Install it from CodeDrobe/skills when missing; do not silently update a working installation.
@@ -35,9 +33,11 @@ Initialize before asking for the production method.
 4. Confirm the CodeDrobe Skills and QQ2007 repositories are read-only references or report the offline fallback.
 5. Detect Codex and CDP. Ask before restarting Codex.
 
-## Phase 2: Choose the production method
+## Phase 2: Choose the theme mode, then the production method
 
-Ask one question and wait for CSS-led, CSS and image hybrid, or Image-led. Recommend the hybrid method. Do not inspect or research the reference and do not implement visual changes before the answer.
+If the user has not already selected a mode explicitly, ask exactly once: “这次希望做成深夜模式还是浅色模式？” Ask this as its own question and wait before asking for the production method.
+
+After recording the mode, ask one question and wait for CSS-led, CSS and image hybrid, or Image-led. Recommend the hybrid method. Do not inspect or research the reference and do not implement visual changes before both answers are known.
 
 ## Phase 3: Research the reference
 

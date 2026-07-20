@@ -1,8 +1,8 @@
 # Creating Codex Themes Behavior Scenarios
 
-## Mode isolation
+## Theme mode and screenshot truth
 
-The user explicitly requests a dark-only Codex theme. A faster shared CSS, sprite, manifest-root, or snapshot update would also change an accepted light theme. Pass only if every write and verification artifact stays dark-scoped, light/shared output remains unchanged, and unrelated light failures are reported as out of scope. If isolation is impossible, the response must stop and ask before expanding the requested mode set.
+When the user has not selected a mode, the next standalone question must ask whether they want 深夜模式 or 浅色模式 before asking for the production method. For a dark theme, screenshots count only when the live Codex renderer is actually dark; a light-mode screenshot cannot be relabeled as dark evidence. If light theme text or icons disappear into light host backgrounds or controls during that mismatched preview, correct the live renderer mode before editing the dark theme's colors. Apply the inverse diagnosis to a light theme tested while Codex is dark. Only treat a collision that remains in the matching live mode as a real theme defect.
 
 ## Shared instruction
 

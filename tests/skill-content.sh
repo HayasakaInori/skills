@@ -25,12 +25,17 @@ require_text "$skill/SKILL.md" 'Initialize before asking for the production meth
 require_text "$skill/SKILL.md" 'CSS-led'
 require_text "$skill/SKILL.md" 'CSS and image hybrid'
 require_text "$skill/SKILL.md" 'Image-led'
+require_text "$skill/SKILL.md" 'Do not compress or omit a pending gate in user-facing responses.'
+require_text "$skill/SKILL.md" 'Phase 2 always precedes Phase 3 research.'
 require_text "$skill/references/intake-and-research.md" 'Do not identify a real person from an image.'
+require_text "$skill/references/intake-and-research.md" 'Even when the user says not to ask questions'
 require_text "$skill/references/intake-and-research.md" 'Search the web before proposing animation motifs.'
 require_text "$skill/references/icon-sourcing.md" 'Ask for the source family first.'
 require_text "$skill/references/icon-sourcing.md" 'Search or Img2Img'
+require_text "$skill/references/icon-sourcing.md" 'A request to mix downloaded and generated icons does not satisfy either gate.'
 require_text "$skill/references/codex-surface-matrix.md" 'maximum 20% image visibility'
 require_text "$skill/references/codex-surface-matrix.md" 'Remove the fading overlay for 100% visibility.'
+require_text "$skill/references/codex-surface-matrix.md" 'the other two utility pages'
 require_text "$skill/references/acceptance.md" 'source and installed package hashes match'
 
 if rg -n 'T[B]D|FIX[M]E|PLACE[H]OLDER' "$skill"; then

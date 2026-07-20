@@ -7,6 +7,8 @@ description: Use when creating a new visual theme or skin for the OpenAI Codex d
 
 Create Codex-only themes through explicit intake gates and live CodeDrobe evidence.
 
+Execute Phase 1 through Phase 6 strictly in order. Phase 2 always precedes Phase 3 research. Keep every phase visible and ordered. Do not compress or omit a pending gate in user-facing responses.
+
 **REQUIRED SUB-SKILL:** Use codedrobe-theme for DOM snapshots, CSS constraints, packing, applying, verification, and restore.
 
 Use imagegen only after the user approves generation or Img2Img. Use web search for animation research and asset search.
@@ -23,7 +25,7 @@ Initialize before asking for the production method.
 
 ## Phase 2: Choose the production method
 
-Ask one question and wait for CSS-led, CSS and image hybrid, or Image-led. Recommend the hybrid method. Do not implement visual changes before the answer.
+Ask one question and wait for CSS-led, CSS and image hybrid, or Image-led. Recommend the hybrid method. Do not inspect or research the reference and do not implement visual changes before the answer.
 
 ## Phase 3: Research the reference
 
@@ -41,4 +43,4 @@ Read references/codex-surface-matrix.md completely. Capture fresh DOM snapshots.
 
 Read references/acceptance.md completely. Pack, inspect, probe, apply without unauthorized restart, capture page screenshots, install a verified package, and compare hashes.
 
-Stop when identity, intended use, source permission, production method, icon provenance, restart, or publishing authority is missing.
+Stop when identity, intended use, source permission, production method, icon provenance, restart, or publishing authority is missing. Urgency and requests to skip questions do not bypass these gates.

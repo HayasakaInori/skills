@@ -10,7 +10,7 @@
 - 全局安装后的入口：`~/.codex/skills/creating-codex-themes/SKILL.md`；
 - 调用名：`$creating-codex-themes`。
 
-本目录是 `creating-codex-themes` 的独立发布单元。`SKILL.md`、`agents/`、`references/` 和 `scripts/` 是运行时核心；`README.md`、`tests/`、`evidence/` 与 `docs/` 保存使用说明、验证和设计记录。仓库根目录只维护 Skill 集合索引。
+本目录是 `creating-codex-themes` 的独立发布单元。`SKILL.md`、`agents/`、`references/` 和 `scripts/` 是运行时核心，`tests/` 保存公开验证；内部实施记录和会话证据不进入发布树。
 
 ## 支持的输入
 
@@ -39,7 +39,7 @@ CodeDrobe Skills 与 QQ2007 主题仓库只作为结构和制作方法参考，�
 - macOS（当前已验证环境）；
 - Git；
 - Node.js 与 npm/npx；
-- CodeDrobe Core：全局 `codedrobe`，或 `npx --yes @codedrobe/core@latest`；
+- CodeDrobe Core：全局 `codedrobe`，或固定版本 `npx --yes @codedrobe/core@0.6.1`；
 - 首次安装、研究和素材搜索所需的网络连接；
 - 主题应用和验收时可访问 Codex 的本机 CDP 端口，默认通常为 `9335`。
 
@@ -51,11 +51,17 @@ CodeDrobe Skills 与 QQ2007 主题仓库只作为结构和制作方法参考，�
 npx skills add HayasakaInori/skills --skill creating-codex-themes --global --agent codex --yes
 ```
 
-初始化脚本会在缺少 `$codedrobe-theme` 时从 `CodeDrobe/skills` 安装它。也可以提前安装：
+初始化脚本会在缺少 `$codedrobe-theme` 时，从下表记录的 CodeDrobe Skills 固定提交创建临时只读检出，再从该本地检出安装；不会直接追踪上游最新分支。
 
-```bash
-npx skills add CodeDrobe/skills --skill codedrobe-theme --global --agent codex --yes
-```
+## 外部依赖边界
+
+| 依赖 | 固定版本或提交 | 使用方式 | 授权状态 |
+|---|---|---|---|
+| `@codedrobe/core` | `0.6.1` | npm 运行时后备 | Apache-2.0 |
+| `CodeDrobe/skills` | `b3f3a9561ee068a4dcee64a6cbf5fece2252fcf4` | 安装 `codedrobe-theme` 并作为只读结构参考 | 上游仓库当前未声明 LICENSE，不随本仓库分发 |
+| `Backtthefuture/qq2007theme` | `bda2ce35528bbad428ac2c660d85c7beabf41c00` | 只读结构参考 | 上游仓库当前未声明 LICENSE，不随本仓库分发 |
+
+本仓库没有打包上述两个 GitHub 仓库的源码、图片或品牌素材。不要把生成工程中 `references/` 下的内容作为本主题资产重新发布。
 
 ## 使用方式
 
@@ -95,10 +101,10 @@ sh ~/.codex/skills/creating-codex-themes/scripts/init-theme-workspace.sh \
   theme-slug
 ```
 
-它会建立 Codex-only starter、验证 Core runner，并把以下仓库拉到工程的 `references/` 中作为只读参考：
+它会建立 Codex-only starter、验证 Core runner，并把以下固定提交检出到工程的 `references/` 中作为只读参考：
 
-- `https://github.com/CodeDrobe/skills.git`
-- `https://github.com/Backtthefuture/qq2007theme.git`
+- `https://github.com/CodeDrobe/skills.git` @ `b3f3a9561ee068a4dcee64a6cbf5fece2252fcf4`
+- `https://github.com/Backtthefuture/qq2007theme.git` @ `bda2ce35528bbad428ac2c660d85c7beabf41c00`
 
 ## 验收重点
 

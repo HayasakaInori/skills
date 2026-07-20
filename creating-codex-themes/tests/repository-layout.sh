@@ -12,8 +12,9 @@ test -f "$skill_dir/README.md"
 grep -F '# Creating Codex Themes' "$skill_dir/README.md" >/dev/null
 grep -F '图片与专业术语是同级入口' "$skill_dir/README.md" >/dev/null
 
-for path in docs evidence tests; do
-  test -d "$skill_dir/$path"
+test -d "$skill_dir/tests"
+for path in docs evidence; do
+  test ! -e "$skill_dir/$path"
   test ! -e "$repo_root/$path"
 done
 

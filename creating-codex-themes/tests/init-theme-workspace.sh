@@ -75,10 +75,16 @@ make_reference() {
 codedrobe_source="$temp_root/codedrobe-source"
 qq_source="$temp_root/qq-source"
 make_reference "$codedrobe_source"
+codedrobe_ref=$(git -C "$codedrobe_source" rev-parse HEAD)
+printf '%s\n' newer > "$codedrobe_source/newer.txt"
+git -C "$codedrobe_source" add newer.txt
+git -C "$codedrobe_source" -c user.name=Test -c user.email=test@example.invalid \
+  commit -m newer >/dev/null
 
 retry_project="$temp_root/retry-project"
 if PATH="$fake_bin:$PATH" CODEX_SKILLS_DIR="$skills_dir" \
   CODEDROBE_SKILLS_REPO_URL="file://$codedrobe_source" \
+  CODEDROBE_SKILLS_REF="$codedrobe_ref" \
   QQ2007_REPO_URL="file://$temp_root/missing-source" \
   sh "$skill_dir/scripts/init-theme-workspace.sh" \
   "$retry_project" retry-test 2>/dev/null; then
@@ -90,12 +96,21 @@ test ! -e "$retry_project/codex.css"
 test ! -e "$retry_project/.git"
 
 make_reference "$qq_source"
+qq_ref=$(git -C "$qq_source" rev-parse HEAD)
+printf '%s\n' newer > "$qq_source/newer.txt"
+git -C "$qq_source" add newer.txt
+git -C "$qq_source" -c user.name=Test -c user.email=test@example.invalid \
+  commit -m newer >/dev/null
 PATH="$fake_bin:$PATH" CODEX_SKILLS_DIR="$skills_dir" \
   CODEDROBE_SKILLS_REPO_URL="file://$codedrobe_source" \
+  CODEDROBE_SKILLS_REF="$codedrobe_ref" \
   QQ2007_REPO_URL="file://$qq_source" \
+  QQ2007_REF="$qq_ref" \
   sh "$skill_dir/scripts/init-theme-workspace.sh" \
   "$retry_project" retry-test >/dev/null
 test -f "$retry_project/theme.json"
+test "$(git -C "$retry_project/references/codedrobe-skills" rev-parse HEAD)" = "$codedrobe_ref"
+test "$(git -C "$retry_project/references/qq2007theme" rev-parse HEAD)" = "$qq_ref"
 
 dirty_project="$temp_root/dirty-project"
 mkdir -p "$dirty_project/references"
@@ -106,7 +121,9 @@ git -C "$dirty_project/references/codedrobe-skills" add README.md
 printf '%s\n' dirty > "$dirty_project/references/codedrobe-skills/untracked.txt"
 if PATH="$fake_bin:$PATH" CODEX_SKILLS_DIR="$skills_dir" \
   CODEDROBE_SKILLS_REPO_URL="file://$codedrobe_source" \
+  CODEDROBE_SKILLS_REF="$codedrobe_ref" \
   QQ2007_REPO_URL="file://$qq_source" \
+  QQ2007_REF="$qq_ref" \
   sh "$skill_dir/scripts/init-theme-workspace.sh" \
   "$dirty_project" dirty-test --offline 2>/dev/null; then
   printf '%s\n' 'dirty reference unexpectedly accepted' >&2
@@ -119,7 +136,9 @@ git clone -q "file://$qq_source" "$mismatch_project/references/codedrobe-skills"
 git clone -q "file://$qq_source" "$mismatch_project/references/qq2007theme"
 if PATH="$fake_bin:$PATH" CODEX_SKILLS_DIR="$skills_dir" \
   CODEDROBE_SKILLS_REPO_URL="file://$codedrobe_source" \
+  CODEDROBE_SKILLS_REF="$codedrobe_ref" \
   QQ2007_REPO_URL="file://$qq_source" \
+  QQ2007_REF="$qq_ref" \
   sh "$skill_dir/scripts/init-theme-workspace.sh" \
   "$mismatch_project" mismatch-test --offline 2>/dev/null; then
   printf '%s\n' 'mismatched reference remote unexpectedly accepted' >&2

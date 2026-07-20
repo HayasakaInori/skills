@@ -15,7 +15,10 @@ do
   fi
 done
 
-python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py "$skill_dir"
+codex_home=${CODEX_HOME:-"$HOME/.codex"}
+validator=${SKILL_VALIDATOR:-"$codex_home/skills/.system/skill-creator/scripts/quick_validate.py"}
+test -f "$validator"
+python3 "$validator" "$skill_dir"
 grep -F 'display_name: "创建 Codex 主题"' "$skill_dir/agents/openai.yaml" >/dev/null
 grep -F '$creating-codex-themes' "$skill_dir/agents/openai.yaml" >/dev/null
 printf '%s\n' 'skill structure ok'

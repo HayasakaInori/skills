@@ -1,7 +1,8 @@
 # HayasakaInori Skills
 
 个人 OpenAI Codex Skills 集合。仓库中的每个一级目录代表一个可以单独发现和安装的 Skill。
-都是codex写的我一个字都没看过也不知道有没有带别人写的依赖skill上来quq。
+
+本仓库中的 Skill 主要由 Codex 协助编写。外部依赖、验证方式和权限边界记录在各 Skill 的说明与测试中；使用前请结合自己的环境审阅。
 
 ## Skills
 
@@ -48,12 +49,10 @@ skills/
 │   ├── agents/
 │   ├── references/
 │   ├── scripts/
-│   ├── tests/
-│   ├── docs/
-│   └── evidence/
+│   └── tests/
 └── another-skill/
     ├── SKILL.md
     └── README.md
 ```
 
-每个 Skill 必须有自己的 `SKILL.md`。`README.md`、`agents/`、`references/`、`scripts/`、`tests/`、`docs/` 和 `evidence/` 按该 Skill 的实际需要添加，不在仓库根目录混放多个 Skill 的专属资料。
+每个 Skill 必须有自己的 `SKILL.md`。`README.md`、`agents/`、`references/`、`scripts/` 和 `tests/` 按该 Skill 的实际需要添加，不在仓库根目录混放多个 Skill 的专属资料，也不发布内部实施记录或会话证据。

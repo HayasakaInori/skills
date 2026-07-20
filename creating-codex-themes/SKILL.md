@@ -30,9 +30,9 @@ Initialize before asking for the theme mode or production method.
 Read references/environment.md completely.
 
 1. Announce source, install, project, and reference paths that may change.
-2. Ensure codedrobe-theme exists. Install it from CodeDrobe/skills when missing; do not silently update a working installation.
+2. Ensure codedrobe-theme exists. When missing, install it only from the pinned CodeDrobe Skills commit recorded in references/environment.md; do not silently update a working installation.
 3. Confirm a CodeDrobe Core runner and record the selected command and version. Run scripts/init-theme-workspace.sh with an absolute path and slug.
-4. Confirm the CodeDrobe Skills and QQ2007 repositories are read-only references or report the offline fallback.
+4. Confirm the CodeDrobe Skills and QQ2007 repositories match the pinned commits and remain read-only references, or report the offline fallback.
 5. Detect Codex and CDP. Ask before restarting Codex.
 
 ## Phase 2: Choose the theme mode, then the production method

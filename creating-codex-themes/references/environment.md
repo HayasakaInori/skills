@@ -6,13 +6,13 @@ Require:
 
 - `Git` for the theme project and read-only reference repositories;
 - `Node.js` with npm/npx;
-- the `codedrobe-theme` Skill from `CodeDrobe/skills`;
-- CodeDrobe Core through a global `codedrobe` command or `npx --yes @codedrobe/core@latest`;
+- the `codedrobe-theme` Skill from `CodeDrobe/skills` commit `b3f3a9561ee068a4dcee64a6cbf5fece2252fcf4`;
+- CodeDrobe Core through a global `codedrobe` command or `npx --yes @codedrobe/core@0.6.1`;
 - network access for first-time installation, fictional-work or professional-term research, and asset search.
 
 Use `imagegen` only for approved image generation or missing-only Img2Img icon fallback. It is not required for a CSS-only theme.
 
-Run `scripts/init-theme-workspace.sh` with an absolute project path and lowercase hyphenated slug. The script records the selected Core runner and version, creates the Codex-only starter, and clones `CodeDrobe/skills` plus `Backtthefuture/qq2007theme` as read-only structural references. Do not copy their branded media into a new theme unless usage rights and the approved brief permit it.
+Run `scripts/init-theme-workspace.sh` with an absolute project path and lowercase hyphenated slug. The script records the selected Core runner and version, creates the Codex-only starter, and checks out `CodeDrobe/skills` at `b3f3a9561ee068a4dcee64a6cbf5fece2252fcf4` plus `Backtthefuture/qq2007theme` at `bda2ce35528bbad428ac2c660d85c7beabf41c00` as detached, read-only structural references. Neither repository is bundled here, and both currently lack a declared upstream LICENSE. Do not copy their code or branded media into a new theme unless the applicable rights and approved brief permit it.
 
 The default Codex CDP port is normally `9335`, but use the detected or explicitly selected port consistently. A normal app restart does not add the debugging port. `codedrobe probe` only inspects an existing renderer. If Codex is already running without CDP, request restart authority immediately before using CodeDrobe's `--restart-existing` flow.
 

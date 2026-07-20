@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
 
-repo_root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-skill="$repo_root/creating-codex-themes"
+skill=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+repo_root=$(CDPATH= cd -- "$skill/.." && pwd)
 
 require_text() {
   file=$1
@@ -20,8 +20,8 @@ for file in environment.md intake-and-research.md icon-sourcing.md codex-surface
   }
 done
 
-test -f "$repo_root/README.md" || {
-  printf '%s\n' 'missing public README.md' >&2
+test -f "$skill/README.md" || {
+  printf '%s\n' 'missing Skill README.md' >&2
   exit 1
 }
 
@@ -58,7 +58,8 @@ require_text "$skill/references/icon-sourcing.md" 'automatically create only tho
 require_text "$skill/references/icon-sourcing.md" 'Preserve accepted searched assets'
 require_text "$skill/references/icon-sourcing.md" 'Do not ask the user to choose Search or Img2Img.'
 require_text "$skill/SKILL.md" 'Do not ask Search-or-Img2Img as a choice.'
-if rg -n 'then ask the user to choose Search or Img2Img|require one primary route: Search or Img2Img|Do not mix routes unless' "$skill"; then
+if rg -n 'then ask the user to choose Search or Img2Img|require one primary route: Search or Img2Img|Do not mix routes unless' \
+  "$skill/SKILL.md" "$skill/references" "$skill/agents" "$skill/scripts"; then
   printf '%s\n' 'obsolete Search-versus-Img2Img choice found' >&2
   exit 1
 fi
@@ -93,16 +94,19 @@ require_text "$skill/references/environment.md" 'CodeDrobe/skills'
 require_text "$skill/references/environment.md" 'Backtthefuture/qq2007theme'
 require_text "$skill/references/environment.md" 'macOS'
 
-require_text "$repo_root/README.md" '真人图片'
-require_text "$repo_root/README.md" '动漫、漫画或游戏图片'
-require_text "$repo_root/README.md" '专业术语或具名视觉体系'
-require_text "$repo_root/README.md" '图片与专业术语是同级入口'
-require_text "$repo_root/README.md" 'creating-codex-themes/SKILL.md'
-require_text "$repo_root/README.md" '~/.codex/skills/creating-codex-themes/SKILL.md'
-require_text "$repo_root/README.md" '$creating-codex-themes'
-require_text "$repo_root/README.md" '$codedrobe-theme'
-require_text "$repo_root/README.md" '$imagegen'
-require_text "$repo_root/README.md" 'npx skills add HayasakaInori/skills --skill creating-codex-themes --global --agent codex --yes'
+require_text "$repo_root/README.md" '# HayasakaInori Skills'
+require_text "$repo_root/README.md" 'npx skills add HayasakaInori/skills --list'
+require_text "$repo_root/README.md" 'creating-codex-themes/README.md'
+require_text "$skill/README.md" '真人图片'
+require_text "$skill/README.md" '动漫、漫画或游戏图片'
+require_text "$skill/README.md" '专业术语或具名视觉体系'
+require_text "$skill/README.md" '图片与专业术语是同级入口'
+require_text "$skill/README.md" 'creating-codex-themes/SKILL.md'
+require_text "$skill/README.md" '~/.codex/skills/creating-codex-themes/SKILL.md'
+require_text "$skill/README.md" '$creating-codex-themes'
+require_text "$skill/README.md" '$codedrobe-theme'
+require_text "$skill/README.md" '$imagegen'
+require_text "$skill/README.md" 'npx skills add HayasakaInori/skills --skill creating-codex-themes --global --agent codex --yes'
 require_text "$skill/agents/openai.yaml" '真人、动漫图片或专业术语'
 
 mode_question_line=$(grep -nF '这次希望做成深夜模式还是浅色模式？' "$skill/SKILL.md" | head -n 1 | cut -d: -f1)
@@ -112,7 +116,8 @@ if [ -z "$mode_question_line" ] || [ -z "$production_method_line" ] || [ "$mode_
   exit 1
 fi
 
-if rg -n 'T[B]D|FIX[M]E|PLACE[H]OLDER' "$skill"; then
+if rg -n 'T[B]D|FIX[M]E|PLACE[H]OLDER' \
+  "$skill/SKILL.md" "$skill/references" "$skill/agents" "$skill/scripts"; then
   exit 1
 fi
 

@@ -1,8 +1,7 @@
 #!/bin/sh
 set -eu
 
-repo_root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-skill_dir="$repo_root/creating-codex-themes"
+skill_dir=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 
 for path in \
   "$skill_dir/SKILL.md" \

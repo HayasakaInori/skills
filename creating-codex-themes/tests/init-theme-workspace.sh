@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-repo_root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+skill_dir=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 temp_root=$(mktemp -d)
 trap 'rm -rf "$temp_root"' EXIT HUP INT TERM
 
@@ -18,7 +18,7 @@ printf '%s\n' '#!/bin/sh' "printf '%s\\n' '0.6.test'" > "$fake_bin/codedrobe"
 chmod +x "$fake_bin/codedrobe"
 
 PATH="$fake_bin:$PATH" CODEX_SKILLS_DIR="$skills_dir" \
-  sh "$repo_root/creating-codex-themes/scripts/init-theme-workspace.sh" \
+  sh "$skill_dir/scripts/init-theme-workspace.sh" \
   "$project" crystal-test --offline
 
 test -d "$project/.git"
@@ -37,14 +37,14 @@ if (Object.keys(manifest.targets).join(",") !== "codex") process.exit(1);
 ' "$project/theme.json"
 
 if PATH="$fake_bin:$PATH" CODEX_SKILLS_DIR="$skills_dir" \
-  sh "$repo_root/creating-codex-themes/scripts/init-theme-workspace.sh" \
+  sh "$skill_dir/scripts/init-theme-workspace.sh" \
   relative/path crystal-test --offline 2>/dev/null; then
   printf '%s\n' 'relative path unexpectedly accepted' >&2
   exit 1
 fi
 
 if PATH="$fake_bin:$PATH" CODEX_SKILLS_DIR="$skills_dir" \
-  sh "$repo_root/creating-codex-themes/scripts/init-theme-workspace.sh" \
+  sh "$skill_dir/scripts/init-theme-workspace.sh" \
   "$temp_root/invalid-mode" crystal-test --offine 2>/dev/null; then
   printf '%s\n' 'invalid mode unexpectedly accepted' >&2
   exit 1
@@ -56,7 +56,7 @@ for command_name in dirname git node; do
   ln -s "$(command -v "$command_name")" "$no_core_bin/$command_name"
 done
 if PATH="$no_core_bin" CODEX_SKILLS_DIR="$skills_dir" \
-  /bin/sh "$repo_root/creating-codex-themes/scripts/init-theme-workspace.sh" \
+  /bin/sh "$skill_dir/scripts/init-theme-workspace.sh" \
   "$temp_root/no-core" crystal-test --offline 2>/dev/null; then
   printf '%s\n' 'missing Core runner unexpectedly accepted' >&2
   exit 1
@@ -80,7 +80,7 @@ retry_project="$temp_root/retry-project"
 if PATH="$fake_bin:$PATH" CODEX_SKILLS_DIR="$skills_dir" \
   CODEDROBE_SKILLS_REPO_URL="file://$codedrobe_source" \
   QQ2007_REPO_URL="file://$temp_root/missing-source" \
-  sh "$repo_root/creating-codex-themes/scripts/init-theme-workspace.sh" \
+  sh "$skill_dir/scripts/init-theme-workspace.sh" \
   "$retry_project" retry-test 2>/dev/null; then
   printf '%s\n' 'failed reference clone unexpectedly succeeded' >&2
   exit 1
@@ -93,7 +93,7 @@ make_reference "$qq_source"
 PATH="$fake_bin:$PATH" CODEX_SKILLS_DIR="$skills_dir" \
   CODEDROBE_SKILLS_REPO_URL="file://$codedrobe_source" \
   QQ2007_REPO_URL="file://$qq_source" \
-  sh "$repo_root/creating-codex-themes/scripts/init-theme-workspace.sh" \
+  sh "$skill_dir/scripts/init-theme-workspace.sh" \
   "$retry_project" retry-test >/dev/null
 test -f "$retry_project/theme.json"
 
@@ -107,7 +107,7 @@ printf '%s\n' dirty > "$dirty_project/references/codedrobe-skills/untracked.txt"
 if PATH="$fake_bin:$PATH" CODEX_SKILLS_DIR="$skills_dir" \
   CODEDROBE_SKILLS_REPO_URL="file://$codedrobe_source" \
   QQ2007_REPO_URL="file://$qq_source" \
-  sh "$repo_root/creating-codex-themes/scripts/init-theme-workspace.sh" \
+  sh "$skill_dir/scripts/init-theme-workspace.sh" \
   "$dirty_project" dirty-test --offline 2>/dev/null; then
   printf '%s\n' 'dirty reference unexpectedly accepted' >&2
   exit 1
@@ -120,7 +120,7 @@ git clone -q "file://$qq_source" "$mismatch_project/references/qq2007theme"
 if PATH="$fake_bin:$PATH" CODEX_SKILLS_DIR="$skills_dir" \
   CODEDROBE_SKILLS_REPO_URL="file://$codedrobe_source" \
   QQ2007_REPO_URL="file://$qq_source" \
-  sh "$repo_root/creating-codex-themes/scripts/init-theme-workspace.sh" \
+  sh "$skill_dir/scripts/init-theme-workspace.sh" \
   "$mismatch_project" mismatch-test --offline 2>/dev/null; then
   printf '%s\n' 'mismatched reference remote unexpectedly accepted' >&2
   exit 1

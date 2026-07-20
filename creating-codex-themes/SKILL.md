@@ -5,4 +5,40 @@ description: Use when creating a new visual theme or skin for the OpenAI Codex d
 
 # Creating Codex Themes
 
-Build only after the intake and source gates are satisfied.
+Create Codex-only themes through explicit intake gates and live CodeDrobe evidence.
+
+**REQUIRED SUB-SKILL:** Use codedrobe-theme for DOM snapshots, CSS constraints, packing, applying, verification, and restore.
+
+Use imagegen only after the user approves generation or Img2Img. Use web search for animation research and asset search.
+
+## Phase 1: Initialize the environment
+
+Initialize before asking for the production method.
+
+1. Announce source, install, project, and reference paths that may change.
+2. Ensure codedrobe-theme exists. Install it from CodeDrobe/skills when missing; do not silently update a working installation.
+3. Run scripts/init-theme-workspace.sh with an absolute path and slug.
+4. Confirm the CodeDrobe Skills and QQ2007 repositories are read-only references or report the offline fallback.
+5. Detect Codex and CDP. Ask before restarting Codex.
+
+## Phase 2: Choose the production method
+
+Ask one question and wait for CSS-led, CSS and image hybrid, or Image-led. Recommend the hybrid method. Do not implement visual changes before the answer.
+
+## Phase 3: Research the reference
+
+Read references/intake-and-research.md completely. Inspect the image, ask one concise question at a time, and produce an approved visual brief before asset or CSS work.
+
+## Phase 4: Choose icon provenance
+
+Read references/icon-sourcing.md completely. Record the source family, then ask the user to choose Search or Img2Img. Do not batch-produce icons before both answers.
+
+## Phase 5: Plan and build surfaces
+
+Read references/codex-surface-matrix.md completely. Capture fresh DOM snapshots. Keep native layout in CSS and artwork in named images. Write contracts before implementation.
+
+## Phase 6: Package and verify
+
+Read references/acceptance.md completely. Pack, inspect, probe, apply without unauthorized restart, capture page screenshots, install a verified package, and compare hashes.
+
+Stop when identity, intended use, source permission, production method, icon provenance, restart, or publishing authority is missing.

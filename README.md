@@ -1,0 +1,110 @@
+# Creating Codex Themes
+
+一个只面向 OpenAI Codex 桌面应用的主题制作 Skill。它把输入研究、页面规划、CSS 与图片素材、CodeDrobe 打包、应用和真实模式验收串成一条可重复流程。
+
+## Skill 路径
+
+- GitHub 仓库中的 Skill 入口：`creating-codex-themes/SKILL.md`；
+- 全局安装后的入口：`~/.codex/skills/creating-codex-themes/SKILL.md`；
+- 调用名：`$creating-codex-themes`。
+
+`creating-codex-themes/` 整个目录是可安装 Skill 本体，其中包含 `agents/`、`references/` 和 `scripts/`。仓库根目录的 `README.md`、`tests/`、`evidence/` 与 `docs/` 是公开说明、验证和设计记录，不属于运行时 Skill 包。
+
+## 支持的输入
+
+图片与专业术语是同级入口，不存在“没有图片才退化到术语”的关系。
+
+| 输入 | 处理方式 |
+|---|---|
+| 真人图片 | 不从图片识别人。由用户提供身份、背景、用途和授权语境，再形成视觉 brief。 |
+| 动漫、漫画或游戏图片 | 搜索并确认作品、角色、剧情背景、关系和反复出现的意象，确认后再制作。 |
+| 专业术语或具名视觉体系 | 不要求图片。研究术语的既定含义、领域、历史或虚构语境和视觉惯例；`Amadeus` 也走此入口，先确认具体所指。 |
+
+首轮提示已经给出的模式、制作方式、含义、配色、意象、排除项、页面用途和 icon 来源会被直接记录，不会重复询问；未给出或仍需外部确认的内容继续研究和补问。
+
+## 基于哪些 Skill
+
+- `$creating-codex-themes`：主流程，负责输入门槛、研究、页面规划、icon 来源和验收边界。
+- `$codedrobe-theme`：必需子 Skill，负责 DOM 快照、Codex CSS 约束、打包、probe、apply、verify 和 restore。
+- `$imagegen`：按需使用，只在用户批准图片生成或 Search-first icon 流程需要 missing-only Img2Img 时启用。
+- Web 搜索：动漫、游戏、专业术语研究和可用素材搜索时使用。
+
+CodeDrobe Skills 与 QQ2007 主题仓库只作为结构和制作方法参考，不表示可以直接复用其中的品牌图片或其他受限制素材。
+
+## 环境要求
+
+- OpenAI Codex desktop app；
+- macOS（当前已验证环境）；
+- Git；
+- Node.js 与 npm/npx；
+- CodeDrobe Core：全局 `codedrobe`，或 `npx --yes @codedrobe/core@latest`；
+- 首次安装、研究和素材搜索所需的网络连接；
+- 主题应用和验收时可访问 Codex 的本机 CDP 端口，默认通常为 `9335`。
+
+普通重启不会自动打开 CDP。若 Codex 已经运行但没有调试端口，必须得到用户授权后再由 CodeDrobe 重启。沙箱访问 `127.0.0.1` 失败也不等于宿主端口不存在，需要从可访问宿主回环的上下文再次 probe。
+
+## 安装
+
+```bash
+npx skills add HayasakaInori/skills --skill creating-codex-themes --global --agent codex --yes
+```
+
+初始化脚本会在缺少 `$codedrobe-theme` 时从 `CodeDrobe/skills` 安装它。也可以提前安装：
+
+```bash
+npx skills add CodeDrobe/skills --skill codedrobe-theme --global --agent codex --yes
+```
+
+## 使用方式
+
+在 Codex 中明确调用 `$creating-codex-themes`，并提供三类输入之一。
+
+真人图片：
+
+```text
+使用 $creating-codex-themes，把我提供的真人图片做成 Codex 浅色主题。人物是……，背景是……，用途是个人本机主题，我拥有使用这张图片的许可。
+```
+
+动漫图片：
+
+```text
+使用 $creating-codex-themes，根据这张动漫图片研究作品、角色背景和代表意象，再制作 Codex 深夜主题。
+```
+
+专业术语：
+
+```text
+使用 $creating-codex-themes，以 Amadeus 和 memory preservation AI system 为一级输入研究并制作 Codex 深夜主题；不要假设我提供了参考图片。
+```
+
+也可以在第一条提示中一次写全，减少后续提问：
+
+```text
+使用 $creating-codex-themes。输入是专业术语 Amadeus，含义是保存人格记忆的 AI 系统；做深夜模式，采用 CSS 与图片混合方案，石墨黑与琥珀信号色，排除实验室喜剧意象，icon 使用 Franchise motifs。研究并确认其余背景后再给视觉 brief。
+```
+
+## 初始化主题工程
+
+Skill 会在收集主题模式和制作方式之前先准备环境。手动运行时使用绝对路径：
+
+```bash
+sh ~/.codex/skills/creating-codex-themes/scripts/init-theme-workspace.sh \
+  /absolute/path/to/theme-project \
+  theme-slug
+```
+
+它会建立 Codex-only starter、验证 Core runner，并把以下仓库拉到工程的 `references/` 中作为只读参考：
+
+- `https://github.com/CodeDrobe/skills.git`
+- `https://github.com/Backtthefuture/qq2007theme.git`
+
+## 验收重点
+
+- 深色主题必须在实际 `electron-dark` 渲染器中截图，浅色主题反之；
+- 浅底浅字或深底深字首先检查主题模式与宿主实际模式是否错位；
+- 每个修改页面都要有真实截图，且无缺失节点和横向溢出；
+- 置顶、归档等悬停控件必须验证默认、hover 和 focus-visible 三种 live 状态；
+- 安装包与源包哈希一致；
+- 未经授权不重启 Codex，不发布主题。
+
+当前 Skill 只制作 Codex 主题；其他应用需另行扩展。

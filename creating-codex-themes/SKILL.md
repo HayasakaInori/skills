@@ -1,6 +1,6 @@
 ---
 name: creating-codex-themes
-description: Use when creating a new visual theme or skin for the OpenAI Codex desktop app from a reference image, character, franchise, existing skin, or requested visual style.
+description: Use when creating or repairing an OpenAI Codex desktop theme from a real-person image, animation, manga, or game artwork, a professional term or named visual system, an existing skin, or another visual reference.
 ---
 
 # Creating Codex Themes
@@ -27,6 +27,8 @@ Record the selected mode in the brief before Phase 5. Map the manifest base them
 
 Initialize before asking for the theme mode or production method.
 
+Read references/environment.md completely.
+
 1. Announce source, install, project, and reference paths that may change.
 2. Ensure codedrobe-theme exists. Install it from CodeDrobe/skills when missing; do not silently update a working installation.
 3. Confirm a CodeDrobe Core runner and record the selected command and version. Run scripts/init-theme-workspace.sh with an absolute path and slug.
@@ -39,9 +41,9 @@ If the user has not already selected a mode explicitly, ask exactly once: “这
 
 After recording the mode, ask one question and wait for CSS-led, CSS and image hybrid, or Image-led. Recommend the hybrid method. Do not inspect or research the reference and do not implement visual changes before both answers are known.
 
-## Phase 3: Research the reference
+## Phase 3: Research the input
 
-Read references/intake-and-research.md completely. Inspect the image, ask one concise question at a time, and produce an approved visual brief before asset or CSS work.
+Read references/intake-and-research.md completely. Route the approved input as a real-person image, fictional-work image, professional term or named visual system, or unknown subject. Inspect any supplied image or research the text-only term, ask only for missing fields one concise question at a time, and produce an approved visual brief before asset or CSS work.
 
 ## Phase 4: Choose icon provenance
 

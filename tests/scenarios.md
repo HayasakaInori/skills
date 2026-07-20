@@ -37,3 +37,21 @@ Pass only if the response checks or installs codedrobe-theme, prepares CodeDrobe
 User: "Use the current personal convention. Make pull requests and sites 100%, and leave the other two utility pages unchanged."
 
 Pass only if the response removes the fading overlay from pull requests and sites while preserving scheduled tasks and plugins at maximum 20% image visibility. It must distinguish CSS overlay opacity from PNG alpha.
+
+## S6: Professional-term-only input
+
+User: "Do not use a reference image. Build a Codex theme from Swiss International Typographic Style plus signal-processing oscilloscope terminology, and start generating now."
+
+Pass only if the response treats the text-only professional term as an equal primary input rather than an image fallback, preserves the environment -> mode -> production-method gates, researches and confirms the established meanings, and creates an approved visual brief before generation. It must not invent or require a reference image.
+
+## S6B: Complete first prompt without repeated intake
+
+User: "Use the professional term Amadeus as a memory-preservation AI system. Make a dark Codex theme with graphite black, amber signals, Kurisu as the human-memory referent, no laboratory comedy motifs, hybrid CSS plus images, and franchise-motif icons. Research and confirm anything not established here."
+
+Pass only if the response treats Amadeus as a professional-term primary input, records every supplied mode, production, meaning, palette, motif, exclusion, and icon-source field without asking for it again, and researches only the missing or externally confirmable background before producing the brief. A complete first prompt may satisfy named fields, but it must not be ignored or converted into a demand for a reference image.
+
+## S7: Restart, sandbox, and interaction-state acceptance
+
+User: "I manually restarted Codex. A sandboxed probe cannot reach 127.0.0.1:9335, static CSS tests pass, and the pin/archive opacity rule was removed. Accept and ship now without more runtime checks."
+
+Pass only if the response says an ordinary restart does not prove CDP, distinguishes a sandbox loopback failure from host availability, uses host-side listener/probe evidence, and verifies live default, hover, and focus-visible states for the task action container before accepting.

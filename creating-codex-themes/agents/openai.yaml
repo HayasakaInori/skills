@@ -1,4 +1,4 @@
 interface:
   display_name: "创建 Codex 主题"
-  short_description: "从参考图研究、制作、注册并验证 Codex 桌面主题"
-  default_prompt: "Use $creating-codex-themes to turn this reference image into a researched and verified local Codex theme."
+  short_description: "通过真人、动漫图片或专业术语制作并验证 Codex 主题"
+  default_prompt: "Use $creating-codex-themes to turn this real-person image, fictional artwork, or professional term into a researched and verified local Codex theme."

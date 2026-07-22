@@ -27,11 +27,18 @@
 ## 基于哪些 Skill
 
 - `$creating-codex-themes`：主流程，负责输入门槛、研究、页面规划、icon 来源和验收边界。
-- `$codedrobe-theme`：必需子 Skill，负责 DOM 快照、Codex CSS 约束、打包、probe、apply、verify 和 restore。
+- `$codedrobe-theme`：稳重路线执行 Skill，负责 DOM 快照、Codex CSS 约束、打包、probe、apply、verify 和 restore。
+- Dream Skin：花里胡哨、图片主导的可选运行时；负责连续壁纸、图片安全区、主题切换和独立 verify/restore。它不是 `$codedrobe-theme` 的替代品，不能与 CodeDrobe 注入器并行运行。
 - `$imagegen`：按需使用，只在用户批准图片生成或 Search-first icon 流程需要 missing-only Img2Img 时启用。
 - Web 搜索：动漫、游戏、专业术语研究和可用素材搜索时使用。
 
 CodeDrobe Skills 与 QQ2007 主题仓库只作为结构和制作方法参考，不表示可以直接复用其中的品牌图片或其他受限制素材。
+
+## 运行时路线
+
+- 视觉目标强调花哨、整窗图片氛围、静态装饰和快速换图：选择 Dream Skin；读取 `references/dream-skin-route.md`，并使用官方仓库的 macOS `SKILL.md` 与脚本。
+- 视觉目标强调稳重、原生结构、语义选择器、`.codedrobe-theme` 交付和版本兼容：选择 `$codedrobe-theme`。
+- 不确定时先问路线，不同时启动两个注入器。
 
 ## 环境要求
 
@@ -60,8 +67,9 @@ npx skills add HayasakaInori/skills --skill creating-codex-themes --global --age
 | `@codedrobe/core` | `0.6.1` | npm 运行时后备 | Apache-2.0 |
 | `CodeDrobe/skills` | `b3f3a9561ee068a4dcee64a6cbf5fece2252fcf4` | 安装 `codedrobe-theme` 并作为只读结构参考 | 上游仓库当前未声明 LICENSE，不随本仓库分发 |
 | `Backtthefuture/qq2007theme` | `bda2ce35528bbad428ac2c660d85c7beabf41c00` | 只读结构参考 | 上游仓库当前未声明 LICENSE，不随本仓库分发 |
+| `Fei-Away/Codex-Dream-Skin` | `e776fa6d5361a2bdd5c1614674397681e7b00874` | Dream Skin 图片主导路线的只读来源和 macOS 安装器 | MIT（上游 `macos/LICENSE`） |
 
-本仓库没有打包上述两个 GitHub 仓库的源码、图片或品牌素材。不要把生成工程中 `references/` 下的内容作为本主题资产重新发布。
+本仓库没有打包上述 GitHub 仓库的源码、图片或品牌素材。不要把生成工程中 `references/` 下的内容作为本主题资产重新发布。
 
 ## 使用方式
 
@@ -105,6 +113,8 @@ sh ~/.codex/skills/creating-codex-themes/scripts/init-theme-workspace.sh \
 
 - `https://github.com/CodeDrobe/skills.git` @ `b3f3a9561ee068a4dcee64a6cbf5fece2252fcf4`
 - `https://github.com/Backtthefuture/qq2007theme.git` @ `bda2ce35528bbad428ac2c660d85c7beabf41c00`
+
+选择 Dream Skin 路线时，另外从 `https://github.com/Fei-Away/Codex-Dream-Skin.git` 检出 `e776fa6d5361a2bdd5c1614674397681e7b00874`，再阅读其 `macos/SKILL.md` 和安装脚本；该路线需要在 Codex 关闭后运行安装器。
 
 ## 验收重点
 

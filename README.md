@@ -10,6 +10,7 @@
 |---|---|---|
 | `creating-codex-themes` | 创建、修复并验收 Codex 桌面主题 | [使用说明](creating-codex-themes/README.md) |
 | `guided-learning` | 一次安装引导教学、直接解释与个人知识维护，支持先备课再提问 | [使用说明](guided-learning/README.md) · [给其他 AI 的接入说明](guided-learning/references/integration.md) |
+| `short-term-memory` | 按事情找回进度与决策，七天滚动展示，按原消息定位证据 | [使用说明](short-term-memory/README.md) · [给其他 AI 的接入说明](short-term-memory/references/integration.md) |
 
 ## 查看与安装
 

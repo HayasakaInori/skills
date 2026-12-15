@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.jsonl
+/来源/
+/事情/
+/最近对话.md

@@ -1,0 +1,4 @@
+interface:
+  display_name: "短期记忆"
+  short_description: "按事情接续工作，从最近七天找回进度与决策，按来源核对，查阅只续期"
+  default_prompt: "请用 $short-term-memory 找回我们上次在做的事情，区分已确认的决定和未解决的问题。"

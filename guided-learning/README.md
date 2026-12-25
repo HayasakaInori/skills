@@ -1,6 +1,6 @@
 # 引导式学习 · Guided Learning
 
-让 AI 在看到你的回答之前先准备好答案。你可以直接问原因，也可以让它陪你一步步推导。下次要不要记住、记住哪些内容，由你决定。
+让 AI 在你作答前核实依据。你可以先说一个没把握的解释，老师会挑一个能检验它的例子，把中间运算写出来，留出你想自己推的那一步。已经有了预测就接着验证，想直接听答案也可以。
 
 **这是一个 Skill。** 安装一次就有引导教学、直接解释和个人知识维护三个模块。脚本使用 Python 3.9 及以上版本的标准库，无第三方依赖。
 
@@ -12,7 +12,7 @@
 npx skills add HayasakaInori/skills --skill guided-learning --global --agent codex
 ```
 
-也可以从 [GitHub Releases](https://github.com/HayasakaInori/skills/releases) 下载名为 `guided-learning-v1.0.0.zip` 的附件。解压后把整个 `guided-learning` 文件夹放到客户端的技能目录，例如 `~/.agents/skills/`。确保目录下直接可见 `SKILL.md`。重新加载技能或开启新会话。两种方式任选其一。
+也可以下载 [guided-learning v1.1.0 独立安装包](https://github.com/HayasakaInori/skills/releases/download/guided-learning-v1.1.0/guided-learning-v1.1.0.zip)。解压后把整个 `guided-learning` 文件夹放到客户端的技能目录，例如 `~/.agents/skills/`。确保目录下直接可见 `SKILL.md`。重新加载技能或开启新会话。两种方式任选其一。
 
 **交给其他 AI 的一句话**
 
@@ -24,10 +24,18 @@ npx skills add HayasakaInori/skills --skill guided-learning --global --agent cod
 
 | 你对 AI 说 | 应该看到什么 |
 |---|---|
-| 用 $guided-learning 带我理解中位数，我会算平均数。 | 有本地备课条件时先给出备课编号、学习层级和一道题，等你回答 |
+| 用 $guided-learning 带我理解中位数，我会算平均数。 | 先明确要比较什么，再给一个能看出差别的例子。可保存备课稿时提供编号 |
 | 这次直接告诉我为什么平均数会被一个大数拉高。 | 直接用例子解释，不强迫答题 |
 | 模拟一次产品面试，先不要告诉我解法。 | 事前准备评价依据，区分想法与有证据的经历 |
 | 只允许记录这次我独立答出的数学结论，提醒我哪些还没验证。 | 只保存有依据的部分，标明提示、范围与未验证点 |
+
+## 直觉怎么检验
+
+比如“给距离取更高的次方，远处那个人移动时，中心就会跟得更多”。先分清你说的是他原来有多大的拉力、再动一步拉力增加多少，还是中心最后跟了多少。老师会分别改幂次、距离和人数，让你看见符合预测的情形以及边界。
+
+[一份算完的数学草稿](references/relations.md) · [老师怎样挑例子和接着讲](references/teaching.md) · [怎样把计算放回完整过程](references/board.md)
+
+只需要直接解释时也可以单独安装 [explain-chain-first](https://github.com/HayasakaInori/skills/tree/main/explain-chain-first)。已装教学包无需另装。
 
 ## 文件与隐私
 

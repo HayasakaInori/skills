@@ -9,7 +9,8 @@
 | Skill | 用途 | 文档 |
 |---|---|---|
 | `creating-codex-themes` | 创建、修复并验收 Codex 桌面主题 | [使用说明](creating-codex-themes/README.md) |
-| `guided-learning` | 一次安装引导教学、直接解释与个人知识维护，支持先备课再提问 | [使用说明](guided-learning/README.md) · [给其他 AI 的接入说明](guided-learning/references/integration.md) |
+| `guided-learning` | 先备课，听取自己的解释，用草稿和对照带着推。含直接解释与可选个人知识维护 | [使用说明](guided-learning/README.md) · [给其他 AI 的接入说明](guided-learning/references/integration.md) |
+| `explain-chain-first` | 独立的直接解释包。用同一例子讲清公式、机制、证据与下一步 | [使用说明](explain-chain-first/README.md) · [公式与性质](explain-chain-first/references/relations.md) |
 | `short-term-memory` | 按事情找回进度与决策，七天滚动展示，按原消息定位证据 | [使用说明](short-term-memory/README.md) · [给其他 AI 的接入说明](short-term-memory/references/integration.md) |
 
 ## 查看与安装

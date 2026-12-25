@@ -1,4 +1,4 @@
 interface:
   display_name: "引导式学习"
-  short_description: "先备课再逐题引导，用熟悉的例子讲清问题，经同意在本机维护学习记录"
-  default_prompt: "请用 $guided-learning 带我学一个概念，先给出起点和学习目标，一次只问一个问题。"
+  short_description: "先备好证据，听取自己的解释，用草稿和对照引导推理，经同意维护学习记录"
+  default_prompt: "用 $guided-learning 带我学，听听我怎么理解，选一个能检验它的例子，把中间计算写出来，留一步让我自己推。"

@@ -12,7 +12,7 @@
 npx skills add HayasakaInori/skills --skill guided-learning --global --agent codex
 ```
 
-也可以下载 [guided-learning v1.1.0 独立安装包](https://github.com/HayasakaInori/skills/releases/download/guided-learning-v1.1.0/guided-learning-v1.1.0.zip)。解压后把整个 `guided-learning` 文件夹放到客户端的技能目录，例如 `~/.agents/skills/`。确保目录下直接可见 `SKILL.md`。重新加载技能或开启新会话。两种方式任选其一。
+也可以下载 [guided-learning v1.2.0 独立安装包](https://github.com/HayasakaInori/skills/releases/download/guided-learning-v1.2.0/guided-learning-v1.2.0.zip)。解压后把整个 `guided-learning` 文件夹放到客户端的技能目录，例如 `~/.agents/skills/`。确保目录下直接可见 `SKILL.md`。重新加载技能或开启新会话。两种方式任选其一。
 
 **交给其他 AI 的一句话**
 
@@ -25,9 +25,15 @@ npx skills add HayasakaInori/skills --skill guided-learning --global --agent cod
 | 你对 AI 说 | 应该看到什么 |
 |---|---|
 | 用 $guided-learning 带我理解中位数，我会算平均数。 | 先明确要比较什么，再给一个能看出差别的例子。可保存备课稿时提供编号 |
-| 这次直接告诉我为什么平均数会被一个大数拉高。 | 直接用例子解释，不强迫答题 |
+| 甲组 1 人平均 10 分，乙组 3 人平均 2 分。为什么按人算不能报 6 分？ | 对齐公式、中文算式和数字，让你看出每个乘数和分母从哪来 |
 | 模拟一次产品面试，先不要告诉我解法。 | 事前准备评价依据，区分想法与有证据的经历 |
 | 只允许记录这次我独立答出的数学结论，提醒我哪些还没验证。 | 只保存有依据的部分，标明提示、范围与未验证点 |
+
+## 换一个会话继续
+
+没有进度工具时，结束前让 AI 留一行交接，下次直接贴给它。可写成“按人算平均分，已经弄清分母是总人数。下次从两组人数相同时会怎样开始”。有备课编号或后续纠正时一起带上。
+
+想在本机按主题找回这行进度，可以另装 [short-term-memory](https://github.com/HayasakaInori/skills/tree/main/short-term-memory)，参考[两次对话的用法](references/integration.md)。只授权这件事即可，无需导入聊天、配置 hook 或开启个人知识记录。
 
 ## 直觉怎么检验
 

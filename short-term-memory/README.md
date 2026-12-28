@@ -10,13 +10,19 @@
 npx skills add HayasakaInori/skills --skill short-term-memory --global --agent codex
 ```
 
-或者从 [GitHub Releases](https://github.com/HayasakaInori/skills/releases) 下载 `short-term-memory-v1.0.0.zip`，将解压得到的 short-term-memory 整个文件夹放入客户端技能目录，例如 `~/.agents/skills/`。重新加载技能或新开对话即可。Python 3.9+ 标准库即可运行，直接读取 Zstandard 压缩日志需要 Python 3.14+。
+或者下载 [short-term-memory v1.0.1 独立安装包](https://github.com/HayasakaInori/skills/releases/download/short-term-memory-v1.0.1/short-term-memory-v1.0.1.zip)，将解压得到的 short-term-memory 整个文件夹放入客户端技能目录，例如 `~/.agents/skills/`。重新加载技能或新开对话即可。Python 3.9+ 标准库即可运行，直接读取 Zstandard 压缩日志需要 Python 3.14+。
 
 ## 交给你的 AI
 
 > 请用 $short-term-memory 为我的读书计划保存进度，只允许读写这件事。今天读完了第二章，下一步是做章末练习。不要导入我的聊天日志。
 
 换一场对话再说“用 $short-term-memory 接着我的读书计划做”。若客户端不能直接发现 Skill，请让 AI 先读 [SKILL.md](SKILL.md)。[给其他 AI 的接入说明](references/integration.md)包含可复制的工作规则、可选续课方式和日志格式。
+
+### 只想下次接着做，需要开 hook 吗？
+
+不用。让 AI 把获准保存的一两句进度写进事情文件，下次按主题读取就能继续。两个会话需要访问同一份私有目录。要回查某条消息的原文，才需要另外提供或授权导入对应资料。
+
+如果还安装了 [guided-learning](https://github.com/HayasakaInori/skills/tree/main/guided-learning)，可以试试[跨会话续课](references/integration.md)。只装短期记忆也能用上面的读书计划独立验证。
 
 ## 本地运行
 

@@ -10,7 +10,7 @@
 npx skills add HayasakaInori/skills --skill short-term-memory --global --agent codex
 ```
 
-或者下载 [short-term-memory v1.0.1 独立安装包](https://github.com/HayasakaInori/skills/releases/download/short-term-memory-v1.0.1/short-term-memory-v1.0.1.zip)，将解压得到的 short-term-memory 整个文件夹放入客户端技能目录，例如 `~/.agents/skills/`。重新加载技能或新开对话即可。Python 3.9+ 标准库即可运行，直接读取 Zstandard 压缩日志需要 Python 3.14+。
+或者下载 [short-term-memory v1.1.0 独立安装包](https://github.com/HayasakaInori/skills/releases/download/short-term-memory-v1.1.0/short-term-memory-v1.1.0.zip)，将解压得到的 short-term-memory 整个文件夹放入客户端技能目录，例如 `~/.agents/skills/`。重新加载技能或新开对话即可。Python 3.9+ 标准库即可运行，直接读取 Zstandard 压缩日志需要 Python 3.14+。
 
 ## 交给你的 AI
 
@@ -23,6 +23,12 @@ npx skills add HayasakaInori/skills --skill short-term-memory --global --agent c
 不用。让 AI 把获准保存的一两句进度写进事情文件，下次按主题读取就能继续。两个会话需要访问同一份私有目录。要回查某条消息的原文，才需要另外提供或授权导入对应资料。
 
 如果还安装了 [guided-learning](https://github.com/HayasakaInori/skills/tree/main/guided-learning)，可以试试[跨会话续课](references/integration.md)。只装短期记忆也能用上面的读书计划独立验证。
+
+### 更新后能找回哪些原话？
+
+授权导入 Codex 日志后，选中的原文、对应批注和另写的请求都会保留。即使没有另写请求，也能查到批注针对哪句话。Claude 消息里夹有工具调用时，会保留可见文字，跳过工具参数和返回值。
+
+重复导入会重读指定日志核对内容。原文只在末尾增加时，只追加新增部分。重复收到同一事件不会再写一遍整理稿。若旧版曾漏掉批注，重新导入时可能检测到前文不同。请用新编号另存完整版本，旧引用会继续指向原稿。详见[升级与核对方法](references/maintenance.md)。
 
 ## 本地运行
 

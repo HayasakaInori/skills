@@ -3,7 +3,9 @@ import json
 from pathlib import Path
 import re
 
-from topics import atomic, timestamp
+from archive_io import save_bytes
+from topics import timestamp
+from transcript import answer_text, dialogue, final_matches, portable_text
 
 SID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.@-]{0,127}")
 HEADER = re.compile(r"^## L(\d+) · (user|assistant) · (\S+)$")
@@ -13,57 +15,33 @@ SKIP = ("<environment_context>", "<permissions instructions>", "<subagent_notifi
         "<task-notification>", "<user_query_canceled>", "<ADDITIONAL_METADATA>", "<CONVERSATION_HISTORY>")
 
 
-def visible(kind, obj):
-    if not isinstance(obj, dict) or obj.get("isSidechain") or obj.get("isMeta"):
+class PendingFinal(ValueError):
+    """The client fired Stop before its final record reached the source."""
+
+
+def visible(kind, obj, msg):
+    if not msg:
         return None
-    stamp = obj.get("timestamp")
-    if kind == "codex":
-        p = obj.get("payload")
-        if obj.get("type") != "response_item" or not isinstance(p, dict) or p.get("type") != "message":
-            return None
-        role, value = p.get("role"), p.get("content")
-        if role == "assistant" and p.get("phase") not in (None, "final_answer"):
-            return None
-    elif kind == "claude":
-        role, msg = obj.get("type"), obj.get("message")
-        if not isinstance(msg, dict) or msg.get("stop_reason") == "tool_use":
-            return None
-        value = msg.get("content")
-    elif kind == "antigravity":
-        stamp = obj.get("created_at")
-        role = {("USER_INPUT", "USER_EXPLICIT"): "user",
-                ("PLANNER_RESPONSE", "MODEL"): "assistant"}.get((obj.get("type"), obj.get("source")))
-        if obj.get("tool_calls"):
-            return None
-        value = obj.get("content")
-        if role == "user" and isinstance(value, str):
-            parts = re.findall(r"<USER_REQUEST>(.*?)</USER_REQUEST>", value, re.S)
-            value = "\n".join(parts) if parts else value.split("<ADDITIONAL_METADATA>", 1)[0]
-    else:
-        role, value = obj.get("role"), obj.get("text")
-    if role not in ("user", "assistant"):
+    if kind == "codex" and msg.role == "assistant" and msg.phase not in ("", "final_answer"):
         return None
-    if isinstance(value, list):
-        if any(isinstance(b, dict) and b.get("type") in ("tool_use", "tool_result") for b in value):
-            return None
-        value = "\n".join(b["text"] for b in value if isinstance(b, dict)
-                          and b.get("type") in ("text", "input_text", "output_text")
-                          and isinstance(b.get("text"), str))
-    if not isinstance(value, str) or not isinstance(stamp, str):
+    if kind == "antigravity" and obj.get("tool_calls"):
         return None
-    value = value.strip()
-    if not value or value.startswith(SKIP):
+    stamp = obj.get("created_at" if kind == "antigravity" else "timestamp")
+    if not isinstance(stamp, str) or msg.text.startswith(SKIP):
         return None
-    if value.startswith(("# Files mentioned", "# Response annotations:")):
-        request = value.partition("## My request:")[2].strip()
-        if not request and "<response-annotations>" in value:
-            items = json.loads(value.partition("<response-annotations>")[2].partition("</response-annotations>")[0])
-            request = "\n".join(i["annotation"] for i in items if isinstance(i, dict) and i.get("annotation"))
-        value = request
+    value = portable_text(msg)
     if not value:
         return None
     timestamp(stamp)
-    return role, stamp, value
+    return msg.role, stamp, value
+
+
+def same_message(first, second):
+    # Adjacent wire/UI copies can be in either order. Two user turns with
+    # the same words are still independent, even when timestamps coincide.
+    a, b = first[2], second[2]
+    return (second[0] == first[0] + 1 and first[1] != second[1] and a[0] == b[0]
+            and (a[2] == b[2] or (a[0] == "assistant" and answer_text(a[2]) == answer_text(b[2]))))
 
 
 def location(data, sid):
@@ -75,11 +53,17 @@ def location(data, sid):
     return path
 
 
-def import_log(data, kind, sid, source, quiet=False):
+def import_log(data, kind, sid, source, quiet=False, *, hook=None):
     path = location(data, sid)
     source = Path(source).expanduser()
     if source.is_symlink() or not source.is_file() or source.suffix not in (".jsonl", ".zst"):
         raise ValueError("请指定获准读取的普通 JSONL 或 .zst 文件")
+    anchors = set()
+    if kind == "codex" and path.is_file():
+        # A previous Stop may have saved the first copy before the second
+        # arrived. A binary scan also works after a torn UTF-8 suffix.
+        with path.open("rb") as old:
+            anchors = {int(match[1]) for line in old if (match := re.match(rb"## L(\d+) ", line))}
     if source.suffix == ".zst":
         try:
             from compression import zstd
@@ -89,8 +73,15 @@ def import_log(data, kind, sid, source, quiet=False):
     else:
         stream = source.open("rb")
     lines = [f"# {sid} · {kind}", ""]
-    total = bad = 0
+    bad = 0
+    events = []
+    paired = False
     partial = False
+    expected = hook.get("last_assistant_message") if hook else None
+    if expected is not None and not isinstance(expected, str):
+        raise ValueError("停止事件的最后答复须为文本")
+    matched = False
+    identity = None
     with stream:
         for n, raw in enumerate(stream, 1):
             if not raw.endswith(b"\n"):
@@ -99,27 +90,49 @@ def import_log(data, kind, sid, source, quiet=False):
             if not raw.strip():
                 continue
             try:
-                event = visible(kind, json.loads(raw))
+                obj = json.loads(raw.lstrip(b"\x00") if kind == "claude" else raw)
+                msg = dialogue(kind, obj)
+                if hook and isinstance(obj, dict):
+                    if kind == "codex" and obj.get("type") == "session_meta":
+                        meta = obj.get("payload")
+                        if isinstance(meta, dict):
+                            identity = meta.get("id") or meta.get("session_id") or identity
+                    if kind == "claude" and not obj.get("isSidechain"):
+                        identity = obj.get("sessionId") or identity
+                if msg and expected:
+                    matched = False
+                event = visible(kind, obj, msg)
             except (TypeError, ValueError, OverflowError):
                 bad += 1
                 continue
             if event:
-                role, stamp, body = event
-                lines.append(f"## L{n} · {role} · {stamp}")
-                lines.extend("> " + s for s in body.splitlines())
-                lines.append("")
-                total += 1
+                if expected:
+                    matched = final_matches(msg.role, msg.phase, msg.text, expected)
+                row = n, obj.get("type"), event
+                if kind == "codex" and events and not paired and same_message(events[-1], row):
+                    # Preserve previously published line numbers. For a new
+                    # pair prefer the response_item used by earlier releases.
+                    if row[1] == "response_item" and events[-1][0] not in anchors:
+                        events[-1] = row
+                    paired = True
+                    continue
+                paired = False
+                events.append(row)
+    if identity and identity != sid:
+        raise ValueError("停止事件与日志中的会话编号不一致")
+    if expected and not matched:
+        raise PendingFinal("日志中还没有本轮最终答复，请在记录完整后重试")
+    total = len(events)
+    for number, _, (role, stamp, body) in events:
+        lines.append(f"## L{number} · {role} · {stamp}")
+        lines.extend("> " + s for s in body.splitlines())
+        lines.append("")
     if not total:
         raise ValueError("没有可用的完整对话行，请检查格式、时间和末尾换行")
     result = "\n".join(lines) + "\n"
-    if path.exists():
-        old = path.read_text(encoding="utf-8")
-        if not result.startswith(old):
-            raise ValueError("原有内容发生变化，请另用会话编号，保留旧引用")
-        if result != old:
-            atomic(path, result)
-    else:
-        atomic(path, result)
+    # The caller serializes imports with BEGIN IMMEDIATE. A rewritten
+    # source must never move the user's existing file-and-line citations.
+    save_bytes(path, result.encode("utf-8"))
     if not quiet:
         print(json.dumps(dict(session=sid, messages=total, malformed=bad, partial_tail=partial)))
 

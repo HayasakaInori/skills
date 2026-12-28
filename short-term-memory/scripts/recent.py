@@ -45,6 +45,7 @@ def parser():
     hook = commands.add_parser("stop-hook", help="仅导入显式授权目录下本次事件指定的对话")
     hook.add_argument("kind", choices=["codex", "claude", "antigravity"])
     hook.add_argument("--root", required=True, help="用户授权的日志目录绝对路径")
+    hook.add_argument("--ag-full", action="store_true", help="明确允许从同一 AG 会话的 logs 目录读取完整日志")
     imp = commands.add_parser("import-log", help="仅导入指定的本地文件")
     imp.add_argument("kind", choices=["codex", "claude", "antigravity", "plain"])
     imp.add_argument("session")
@@ -96,7 +97,7 @@ def run(args, data, now, body=""):
         event = json.loads(body)
         if not isinstance(event, dict) or (event.get("hook_event_name") or event.get("hookEventName")) != "Stop":
             return
-        sid = event.get("session_id") or event.get("conversationId")
+        sid = event.get("session_id") or event.get("thread_id") or event.get("conversationId")
         raw = event.get("transcript_path") or event.get("transcriptPath")
         base = Path(args.root).expanduser()
         if not base.is_absolute() or not base.is_dir() or not isinstance(raw, str) or not isinstance(sid, str):
@@ -104,6 +105,14 @@ def run(args, data, now, body=""):
         path = Path(raw)
         if not path.is_absolute() or path.is_symlink() or not path.resolve().is_relative_to(base.resolve()):
             raise ValueError("日志不在授权范围内")
+        if args.ag_full:
+            path = path.resolve()
+            if (args.kind != "antigravity" or path.name not in ("transcript.jsonl", "transcript_full.jsonl")
+                    or path.parts[-4:-1] != (sid, ".system_generated", "logs")):
+                raise ValueError("无法确认同一 AG 会话的完整日志位置")
+            path = path.with_name("transcript_full.jsonl")
+            if path.is_symlink() or not path.resolve().is_relative_to(base.resolve()):
+                raise ValueError("完整日志不在授权范围内")
         args.file, args.session = path.resolve(), sid
     if command == "resume-hook":
         event = json.loads(body)
@@ -114,8 +123,17 @@ def run(args, data, now, body=""):
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS topic_visits(name TEXT PRIMARY KEY,used REAL NOT NULL)")
         if command in ("import-log", "stop-hook"):
-            evidence.import_log(data, args.kind, args.session, args.file, quiet=command == "stop-hook")
-            if command == "stop-hook":
+            hook = event if command == "stop-hook" else None
+            for attempt in range(5):
+                try:
+                    evidence.import_log(data, args.kind, args.session, args.file,
+                                        quiet=hook is not None, hook=hook)
+                    break
+                except evidence.PendingFinal:
+                    if attempt == 4:
+                        raise
+                    time.sleep(.12)
+            if hook is not None:
                 print("{}")
             return
         if command == "locate":

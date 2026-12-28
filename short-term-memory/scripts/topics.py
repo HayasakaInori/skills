@@ -2,10 +2,10 @@
 from dataclasses import dataclass
 from datetime import datetime
 import hashlib
-import os
 from pathlib import Path
 import re
-import tempfile
+
+from archive_io import replace_bytes
 
 TTL = 7 * 86400
 SOURCE = re.compile(r"<!-- 会话 ([A-Za-z0-9][A-Za-z0-9_.@-]{0,127}) 原始 L([1-9]\d*) -->")
@@ -20,22 +20,12 @@ def timestamp(value):
 
 
 def atomic(path, text):
+    payload = text.encode("utf-8")
     if path.is_symlink():
         raise ValueError("不能写入符号链接")
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
-        tmp = Path(stream.name)
-        try:
-            stream.write(text.encode("utf-8"))
-            stream.flush()
-            os.fsync(stream.fileno())
-        except BaseException:
-            stream.close()
-            tmp.unlink(missing_ok=True)
-            raise
-    try:
-        os.replace(tmp, path)
-    finally:
-        tmp.unlink(missing_ok=True)
+    if path.exists() and path.read_bytes() == payload:
+        return
+    replace_bytes(path, payload)
 
 
 def filename(name):

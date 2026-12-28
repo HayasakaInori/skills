@@ -19,11 +19,13 @@
 | 格式 | 支持的 JSONL 记录 |
 |---|---|
 | plain | 每行有带时区的 timestamp、role（user 或 assistant）、text |
-| codex | response_item 中的 message 文本，忽略系统消息、工具结果与过程通报 |
-| claude | 用户和助手的 message.content 文本，忽略工具块、旁支和元数据 |
+| codex | response_item 消息及 event_msg 中的用户消息和最终答复，忽略系统消息、工具结果和过程通报 |
+| claude | 用户和助手的 message.content 文本，保留混合消息中的文字，忽略工具块、旁支和元数据 |
 | antigravity | USER_INPUT / USER_EXPLICIT 与 PLANNER_RESPONSE / MODEL，使用 created_at |
 
-这些适配器支持上述数据形状，不能保证每个客户端版本都产生相同格式。可先用脱敏的 plain 文件试运行。例如下面两行写到 UTF-8 文件末尾也要换行。
+Codex 的选文和批注按顺序成对保留，另写的请求放在后面。相邻的界面记录与传输记录若描述同一条消息，整理稿只收录一次。刚导入时优先使用传输记录的行号。如果先保存了界面记录，随后才收到另一份，保留第一次的引用。请按 `search-log` 返回的原始行号调用 `locate`。
+
+这些适配器支持上述数据形状，客户端版本不同可能导致记录格式变化。可以先用脱敏的 plain 文件试运行。下面的示例使用 UTF-8，最后一行也要换行。
 
 ```jsonl
 {"timestamp":"2025-04-01T09:00:00+08:00","role":"user","text":"需要留样吗？"}
@@ -39,3 +41,9 @@
 - `python3 scripts/recent.py resume-hook` 接收 `{"source":"resume","session_id":"demo"}`，按事情文件中的会话引用续期，未关联时不做匹配。无须传日志。
 - `python3 scripts/recent.py stop-hook claude --root /approved/logs` 接收 `{"hook_event_name":"Stop","session_id":"demo","transcript_path":"/approved/logs/demo.jsonl"}`。只接受授权目录内的指定文件，也支持 hookEventName、conversationId、transcriptPath 字段。格式参数可用 codex、claude 或 antigravity。只更新来源副本，不自动总结。使用受信任的事件来源，目录限制不能替代授权。没有合适的回调协议就手工导入。
 - 只能在可信的本机进程中传入上述参数。不要把聊天文本直接拼接成命令。不同用户设置不同的 `SHORT_TERM_MEMORY_HOME`。没有文件权限时，交给用户一份简短的续接摘要即可。
+
+事件提供会话编号时，脚本会与可识别的 Codex 或 Claude 日志会话编号核对。若事件还提供了 `last_assistant_message`，脚本会检查本轮最终答复是否已经写入，短暂重试后仍缺失就保留原稿并报错。此时可等日志完整后重试。未提供最终答复时，脚本只能核实已经收到的记录。
+
+Antigravity 的 `transcript.jsonl` 可能截短长答复。默认只读事件指定的文件。用户明确允许读取同一会话的完整日志后，可配置 `python3 scripts/recent.py stop-hook antigravity --root /approved/brain --ag-full`。事件路径必须指向授权目录中 `会话编号/.system_generated/logs/` 下的简版或完整版。脚本只读该目录的 `transcript_full.jsonl`，缺失就报错。使用其他目录结构时，可以手动指定获准导入的完整文件。
+
+独立包自带 [原文解析](../scripts/transcript.py) 和 [文件写入](../scripts/archive_io.py) 两个模块。其他接入程序可复用这些模块，分别配置允许读取的路径、存储目录和执行时机。安装包没有预设任何自动扫描或后台服务。
